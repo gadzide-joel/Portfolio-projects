@@ -1,24 +1,41 @@
-# Java Project: Library Management System
-This project is an Object-Oriented Programming (OOP) application in Java that simulates the core operations of a library, including inventory management, borrowing, returning, and managing reservations.
+# OOP Library Management System
 
-# Core Architecture
-The system is built on four distinct classes to manage data and functionality:
+This Java project simulates a library management system focusing on object-oriented design, stock tracking, and First-In, First-Out (FIFO) patron reservation queues. It was developed as part of my OOP coursework.
 
-Author.java: A simple data class holding descriptive information (name, nationality) about a book's creator.
+Author: Komi Joël Gadzide — École Polytechnique de Lomé.
 
-Book.java: The central entity representing a title. It manages its own stock count (availableCopies) and uses a Queue (reservationQueue) to handle patron reservations using the First-In, First-Out (FIFO) principle.
+## Technical Implementation
 
-LibraryManager.java: The main operational class. It holds the complete collection of books in a List (catalog) and implements all high-level business logic.
+- **Class Hierarchy:**
+  - `Author.java`: Descriptive data class for book creators (name and nationality).
+  - `Book.java`: Central entity managing available copy counts (capped at `totalCopies` so returns never create copies out of thin air) and a `Queue<String>` (`reservationQueue`) for patron IDs.
+  - `LibraryManager.java`: Central manager holding the `catalog` list and implementing checkout, return, reservation, and inventory reporting logic.
+  - `Main.java`: Test harness demonstrating the workflow.
+- **Business Logic:**
+  - Borrowing decrements `availableCopies` and fails if stock is zero.
+  - Returns increment `availableCopies` (up to `totalCopies`) and automatically polls the next patron from the reservation queue (`processNextReservation()`), notifying staff.
+  - Inventory reporting (`displayInventoryStatus`) summarizes total distinct titles, available copies, out-of-stock items, and active reservations.
 
-Main.java: Initializes the authors and books, then simulates a sequence of transactions (borrowing, reserving, returning) to test the system flow.
+## Compilation and Execution
 
-# Key Functionalities
-The system implements robust transaction logic:
+```bash
+# To compile (requires javac)
+javac src/oop/library/management/system/*.java
 
-Borrowing: Decreases the availableCopies. Fails if the stock is zero.
+# To run
+java oop.library.management.system.Main
+```
 
-Reserving: Adds a patron ID to the reservation queue only if no copies are available and the patron hasn't already reserved the book.
+*Local environment note:* `javac` and `java` are not installed on this local machine, so the source files are provided as-is.
 
-Returning: Increases the availableCopies (capped at the initial number of copies). If the reservation queue is not empty, it automatically processes the next patron in line, notifying them that a copy is now available.
+[← Back to 04-software-engineering](../README.md) · [Portfolio root](../../README.md)
 
-Reporting: The LibraryManager can generate a report displaying the overall inventory status, including which titles are out of stock and which have active reservations.
+---
+
+## Version française
+
+Ce projet Java simule un système de gestion de bibliothèque mettant en œuvre l'orientation objet, le suivi des stocks et une file d'attente FIFO (`Queue`) pour les réservations.
+
+- Classes : `Author.java`, `Book.java` (gestion des exemplaires et file de réservation), `LibraryManager.java` (catalogue et logique de prêt/retour) et `Main.java` (scénario de test).
+- Logique métiers : les emprunts décrémentent le stock, les retours l'incrémentent (dans la limite du stock initial) et activent automatiquement le prochain client en attente dans la file de réservation.
+- Compilation et exécution : `javac src/oop/library/management/system/*.java` puis `java oop.library.management.system.Main`. Outils Java absents de la machine locale (code source fourni).

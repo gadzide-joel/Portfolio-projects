@@ -1,21 +1,31 @@
-##  Tic-Tac-Toe: Player vs. Computer (AI with Variable Difficulty)
+# Tic-Tac-Toe (Tkinter GUI)
 
-This project features the classic Tic-Tac-Toe game, implemented with Tkinter, showcasing a structured approach to **Game AI** and **Modularity** by introducing a configurable difficulty level.
+This Python archive project implements a GUI Tic-Tac-Toe game pitting a human player against an adjustable AI opponent using Tkinter.
 
-### Key Features for the Jury
+Author: Komi Joël Gadzide — École Polytechnique de Lomé.
 
-1.  **Variable Difficulty:** The core feature is the ability to modulate the computer's performance using the global `DIFFICULTY_LEVEL`:
-    * **HARD:** Near-perfect play (5% chance of error).
-    * **MEDIUM (Default):** Strategic play with occasional, human-like mistakes (30% chance of error).
-    * **EASY:** High probability of random, non-strategic moves (70% chance of error).
-2.  **Hybrid AI Strategy:** The computer's decision-making process prioritizes key strategic moves (Win > Block > Center/Corners) but is subject to an initial **random chance of error** based on the chosen difficulty.
-3.  **Demonstrates Modularity:** The code clearly separates the game logic (Win/Draw checks) from the AI decision logic, making the code flexible and scalable.
+## Technical Implementation
 
-### AI Decision Flow
+- **GUI Setup:** Built with Python's standard `tkinter` library as a 3x3 grid of buttons with status labels and a reset button.
+- **Adjustable AI Difficulty:** Governed by `DIFFICULTY_LEVEL` ('EASY', 'MEDIUM', 'HARD') which sets the probability of making a random mistake (`DIFFICULTY_CHANCE`).
+- **Hybrid AI Logic:** When making an optimal move, the computer checks for an immediate win for 'O', blocks an immediate win for 'X', or falls back to a priority heuristic (Center > Corners > Sides). Moves are scheduled with a slight delay (`root.after`) for visibility.
 
-The AI turn is scheduled by `computer_move` and executed by `execute_computer_move`, which performs the following steps:
+## Running
 
-1.  **Chance Roll:** Checks if a random number falls below the `DIFFICULTY_CHANCE` threshold. If so, a purely random move is executed (the mistake).
-2.  **Win Check:** If no mistake, check for an immediate winning move for 'O'.
-3.  **Block Check:** If no win, check for an immediate winning move for 'X' and block it.
-4.  **Heuristic:** If no immediate threat, choose the best cell based on priority (Center > Corners > Sides).
+```bash
+python "05-archive-exercises/Tic Tac Toe GUI Game with Tkinter/main.py"
+```
+
+Requires Python with `tkinter` (available in standard library). Opens an interactive desktop GUI window.
+
+[← Back to 05-archive-exercises](../README.md) · [Portfolio root](../../README.md)
+
+---
+
+## Version française
+
+Ce jeu du Morpion (Tic-Tac-Toe) avec interface graphique Tkinter oppose un joueur humain à une intelligence artificielle à difficulté réglable.
+
+- Interface : grille 3x3 de boutons `tkinter` et étiquette de statut.
+- Intelligence artificielle : stratégie hybride (recherche de victoire, blocage, heuristique de position) modulée par un facteur d'erreur aléatoire selon le niveau choisi.
+- Exécution : `python "05-archive-exercises/Tic Tac Toe GUI Game with Tkinter/main.py"` (nécessite Tkinter).

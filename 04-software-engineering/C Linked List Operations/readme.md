@@ -1,19 +1,41 @@
-# C Project: Singly Linked List Operations
-This project implements the basic and advanced functionalities of a Singly Linked List data structure using the C programming language.
+# C Linked List Operations
 
-The main application (main.c) features an interactive menu that allows the user to dynamically test all list operations.
+This C project implements fundamental and advanced singly linked list operations with an interactive console menu and robust memory management. It was developed as part of my core programming coursework at École Polytechnique de Lomé.
 
-# Core Features
+Author: Komi Joël Gadzide — École Polytechnique de Lomé.
 
-The source code is divided into three files (main.c, linkedlist.h, linkedlist.c) for clear organization. The implementation defines and carries out the following operations on list nodes (struct Node):
+## Technical Implementation
 
-Build and Cleanup: Create the list (buildList), display its contents (displayList), get its length, and correctly free all allocated memory (freeList).
+- **Data Structure:** Defined in `linkedlist.h` as `struct Node` containing an integer `value` and a pointer `next`.
+- **Modular Codebase:** Split across `main.c` (menu loop), `linkedlist.c` (algorithm implementations), and `linkedlist.h` (declarations).
+- **Safe Input Handling:** `readInt` safely reads integers and flushes invalid lines (`getchar()`) to prevent infinite loops on bad input.
+- **Core Operations:**
+  - Creation (`buildList`), traversal (`displayList`), length calculation (`getListLength`), and full memory cleanup (`freeList`).
+  - Insertions: at head, at tail, at a 1-based position, and in sorted order (`insertInSortedOrder`).
+  - Deletions: at head, at tail, and at a specific position.
+  - Advanced utilities: linear search (`searchNode`), value-swapping Bubble Sort (`sortList`), and duplicate removal (`removeDuplicates`).
 
-Modification (Insertion): Add new elements at the head, at the tail, at a specified position, or insert a value while maintaining a sorted order.
+## Compilation and Execution
 
-Modification (Deletion): Remove elements from the head, the tail, or a specific position.
+```bash
+# To compile (requires gcc)
+gcc -std=c11 main.c linkedlist.c -o linked_list.exe
 
-Advanced Utilities: Search for a specific element, sort the list (by swapping values), and remove all duplicate values.
+# To run
+./linked_list.exe
+```
 
-All functions include checks for boundary conditions (e.g., empty list, invalid position) and print success/failure messages.
+*Local environment note:* `gcc` is not installed on this local machine, so the source code is provided for compilation.
 
+[← Back to 04-software-engineering](../README.md) · [Portfolio root](../../README.md)
+
+---
+
+## Version française
+
+Ce projet en langage C implémente les opérations fondamentales et avancées sur les listes chaînées simples avec un menu interactif et une gestion rigoureuse de la mémoire.
+
+- Organisation modulaire : `main.c` (menu), `linkedlist.c` (implémentation) et `linkedlist.h` (structures et prototypes).
+- Robustesse : fonction `readInt` avec purge de tampon pour contrer les saisies non numériques.
+- Opérations prises en charge : construction, affichage, calcul de longueur, insertions (tête, queue, position, ordre trié), suppressions, recherche, tri à bulles par échange de valeurs, suppression des doublons et libération mémoire (`freeList`).
+- Compilation : `gcc -std=c11 main.c linkedlist.c -o linked_list.exe`. Compilateur `gcc` absent de la machine locale (code source intégralement disponible).

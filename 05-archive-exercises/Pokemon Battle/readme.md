@@ -1,24 +1,35 @@
-# Pokémon Battle System (Java OOP Summary)
-This project simulates a simplified Pokémon combat system in Java, focused on demonstrating key Object-Oriented Programming (OOP) concepts, primarily Inheritance and Polymorphism.
+# Pokemon Battle System
 
-# Core Architecture
-The system uses a class hierarchy to manage the combat mechanics:
+This Java archive project simulates a simplified Pokémon combat system to practice object-oriented inheritance and polymorphism.
 
-Pokemon.java: This is the abstract base class (Parent). It defines common attributes like name, hp, and atk. It uses abstract methods to ensure all subclasses implement their own battle logic.
+Author: Komi Joël Gadzide — École Polytechnique de Lomé.
 
-Pokemon[Type].java: These are the concrete subclasses (Fire, Water, Plant, Normal). They inherit from Pokemon and override the attack methods. This is where the core logic of type effectiveness is implemented.
+## Technical Implementation
 
-Main.java: The main runner class. It initializes various Pokémon instances and orchestrates a series of test battles to showcase how the different type attacks interact.
+- **Class Hierarchy:** Abstract base class `Pokemon` (defining attributes `name`, `hp`, `atk`, `isDead()`, and shared damage calculation `dealDamage`) with concrete subclasses `PokemonFire`, `PokemonWater`, `PokemonPlant`, and `PokemonNormal`.
+- **Type Effectiveness (Polymorphism):** Each subclass overrides the overloaded `attack(PokemonX p)` methods to apply type-specific damage multipliers (2.0x for super effective, 0.5x for not very effective, 1.0x for neutral).
+- **State Validation:** Prevents defeated Pokémon (`hp <= 0`) from attacking or being targeted again.
 
-# Battle Mechanics: Type Effectiveness
-The core feature is the implementation of type-based damage multipliers (Polymorphism):
+## Compilation and Execution
 
-When a Pokémon attacks, the system calls the specialized attack() method for that specific type.
+```bash
+# To compile (requires javac)
+javac src/pokemon/battle/*.java
 
-Super Effective (2.0x): The attack deals double damage against certain types (e.g., Fire attacks Plant).
+# To run
+java pokemon.battle.Main
+```
 
-Not Very Effective (0.5x): The attack deals half damage against certain types (e.g., Fire attacks Water or Fire).
+*Local environment note:* `javac` and `java` are not installed on this local machine, so the source files are provided as-is.
 
-Neutral (1.0x): Normal-type attacks always deal neutral damage.
+[← Back to 05-archive-exercises](../README.md) · [Portfolio root](../../README.md)
 
-The system also includes checks (isDead()) to prevent a Pokémon from attacking if its HP is zero.
+---
+
+## Version française
+
+Ce projet Java en archive simule un système de combat Pokémon pour illustrer l'héritage et le polymorphisme.
+
+- Hiérarchie : classe abstraite `Pokemon` et sous-classes concrètes `PokemonFire`, `PokemonWater`, `PokemonPlant` et `PokemonNormal`.
+- Polymorphisme : surcharge des méthodes d'attaque pour appliquer les multiplicateurs de dégâts selon les types.
+- Compilation et exécution : `javac src/pokemon/battle/*.java` puis `java pokemon.battle.Main` (outils Java absents de la machine locale).

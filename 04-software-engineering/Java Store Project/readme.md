@@ -1,11 +1,38 @@
-# Java Project: Inventory Management System
-This project is a small-scale Object-Oriented Programming (OOP) implementation in Java for managing product stock and enforcing inventory safety rules.
+# Java Store Project
 
-# Key Features
-Item.java: The core class representing a product with properties like available quantity and safety stock level.
+This Java project implements a small-scale inventory management system demonstrating Object-Oriented Programming principles and strict stock safety enforcement. It was developed as part of my Java programming coursework.
 
-Safety Enforcement: The system strictly prevents the stock from falling below the safetyStock level during a withdrawal (deStock) unless the allowUnderStock flag is explicitly set to true. This logic is handled within the setter methods to ensure stock integrity. A quantity can never be set to a negative value, whatever the flag.
+Author: Komi Joël Gadzide — École Polytechnique de Lomé.
 
-Operations: Includes methods for adding stock (restock) and withdrawing stock (deStock), with automatic enforcement of the safety policy.
+## Technical Implementation
 
-Store.java: Contains the main() method to test the inventory logic and demonstrate how stock controls block invalid operations.
+- **Class Structure:** `Item.java` represents individual products with properties such as `reference`, `label`, `availableQuantity`, `safetyStock`, and `allowUnderStock`. `Store.java` acts as the entry point and test harness.
+- **Encapsulation & Safety Rules:** Setter methods enforce inventory constraints:
+  - Negative quantities are strictly rejected (`availableQuantity < 0`).
+  - Stock withdrawals (`deStock`) or quantity setters (`setAvailableQuantity`) are blocked if they cause the stock to fall below `safetyStock`, unless `allowUnderStock` is explicitly set to `true`.
+  - Safety stock levels cannot be set higher than the current quantity unless under-stocking is permitted.
+- **Operations:** Provides encapsulated `restock(int quantity)` and `deStock(int quantity)` methods that invoke validated setters.
+
+## Compilation and Execution
+
+```bash
+# To compile (requires javac)
+javac src/store/project/*.java
+
+# To run
+java store.project.Store
+```
+
+*Local environment note:* `javac` and `java` are not installed on this local machine, so the source files are provided as-is.
+
+[← Back to 04-software-engineering](../README.md) · [Portfolio root](../../README.md)
+
+---
+
+## Version française
+
+Ce projet Java implémente un système de gestion de stock illustrant l'encapsulation et les règles de sécurité d'inventaire.
+
+- Classes : `Item.java` (entité article avec contrôle de stock minimal) et `Store.java` (classe principale de test).
+- Encapsulation et règles métiers : les méthodes de modification (`setAvailableQuantity`) interdisent les valeurs négatives et bloquent les retraits en dessous du seuil de sécurité (`safetyStock`) sauf si `allowUnderStock` est activé.
+- Compilation et exécution : `javac src/store/project/*.java` puis `java store.project.Store`. Outils Java absents de la machine locale (code source fourni).

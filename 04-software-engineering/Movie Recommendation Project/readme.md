@@ -1,24 +1,36 @@
-# Java Project: Interactive Movie Recommendation System
-This project is an Object-Oriented Programming (OOP) application in Java that simulates a cinema or streaming platform manager. It allows users to browse a catalog of films and receive personalized movie recommendations based on specific criteria.
+# Movie Recommendation Project
 
-# Core Architecture
-The system is driven by a three-class design:
+This Java application simulates an interactive cinema and streaming platform manager, offering catalog browsing and recommendation filters based on genres, directors, years, ratings, and user preferences. It was developed as part of my Object-Oriented Programming coursework.
 
-Film.java: This class is the primary data entity. It holds essential movie attributes such as title, director, year, genre, and a numeric rating.
+Author: Komi Joël Gadzide — École Polytechnique de Lomé.
 
-Cinema.java: This is the central manager (the file carries a historical double extension: `Cinema.java.java`, the class inside is `Cinema`). It maintains the film catalog in an internal List and contains all the operational logic.
+## Technical Implementation
 
-main.java: The entry point. It creates the Cinema instance and starts the menu loop.
+- **Class Architecture:** `Film.java` (data entity holding title, director, year, genre, and rating), `Cinema.java` (central manager handling catalog state, input parsing, and recommendation algorithms; note that the source file is historically named `Cinema.java.java`), and `main.java` (program entry point).
+- **Recommendation Engine:** Uses Java Streams (`filter`, `collect`) to filter movies by genre, director, year, or minimum rating (floor threshold). Random selection logic (`printRecommendations`) picks up to 3 non-duplicate films from candidate lists.
+- **Robust Input Validation:** `readInt` and `readRating` parse user console input within `try-catch` blocks, rejecting non-numeric entries and out-of-range ratings (0–10) with re-prompts instead of crashing.
 
-# Key Functionalities
-The Cinema class manages an interactive console menu and implements the following features:
+## Compilation and Execution
 
-Catalog Initialization: A default list of movies, covering various genres (e.g., Science-Fiction, Drama, Animation), is loaded upon startup.
+```bash
+# To compile (requires javac)
+javac src/movie/recommendation/project/*.java
 
-Full Browsing: Allows the user to display the entire film catalog with all details.
+# To run
+java movie.recommendation.project.main
+```
 
-Recommendation Engine: The core feature. From the recommendation menu the user can filter by genre, by director, by release year, by minimum rating (every film rated at or above the entered value), or simply ask for a random film. Each filter prints up to 3 randomly picked, non-duplicate suggestions. Option 7 lets the user search for a film matching an exact preference (title, genre, director, year and rating).
+*Local environment note:* `javac` and `java` are not installed on this local machine, so the source files are provided as-is.
 
-Manual Entry: The user can add a new film to the catalog (title, genre, director, year, rating) with input validation: non-numeric values and ratings outside 0-10 are rejected and re-prompted instead of crashing the program.
+[← Back to 04-software-engineering](../README.md) · [Portfolio root](../../README.md)
 
-User Interface: The application runs via a simple loop, allowing the user to easily navigate between browsing the catalog, requesting recommendations, or exiting the program.
+---
+
+## Version française
+
+Cette application Java simule un gestionnaire de catalogue de cinéma et de recommandations personnalisées.
+
+- Architecture : `Film.java`, `Cinema.java` (gestionnaire central, contenu dans un fichier nommé historiquement `Cinema.java.java`) et `main.java`.
+- Fonctionnalités : filtrage par genre, réalisateur, année, note minimale (via l'API Streams de Java) et sélection aléatoire de suggestions sans doublon.
+- Robustesse : validation des saisies utilisateur (gestion des erreurs numériques et des notes entre 0 et 10).
+- Compilation et exécution : `javac src/movie/recommendation/project/*.java` puis `java movie.recommendation.project.main`. Outils Java absents de la machine locale (code source fourni).

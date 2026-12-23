@@ -1,23 +1,34 @@
 # Graph Representation and Adjacency Checking
 
-An undirected graph kept in two representations at the same time, to show the trade-off between them:
+This Python project demonstrates the duality of graph data structures by maintaining an undirected graph in two complementary representations at the same time: an adjacency list and an adjacency matrix. It was developed for graph theory coursework.
 
-| Representation | Cost | Used for |
-| --- | --- | --- |
-| adjacency list (`dict`) | O(degree(v)) | walking neighbours (BFS/DFS) |
-| adjacency matrix (2D list) | O(1) | answering "are u and v connected?" |
+Author: Komi Joël Gadzide — École Polytechnique de Lomé.
 
-## Files
+## Technical Implementation
 
-- `code.py` — `Graph` class, file reader, interactive adjacency check.
-- `graph.txt` — one `u v` pair per line, `-1` stops the file. Vertices are numbered `0..max(u, v)`.
-- `Trace.txt` — sample output of a full run.
+- **File Structure:** [`code.py`](./code%20python.py) (main program), [`graph.txt`](./graph.txt) (edge list `u v` terminated by `-1`), and [`Trace.txt`](./Trace.txt) (sample execution output).
+- **Dual Representation (`Graph` class):**
+  - **Adjacency List (`dict` of lists):** Provides efficient traversal (`O(degree(v))`) for graph-walking algorithms like BFS or DFS.
+  - **Adjacency Matrix (2D list):** Provides `O(1)` constant-time answers to queries asking whether two vertices are connected (`are_adjacent`).
+- **Interactive Validation (`check_adjacency`):** Prompts the user for pairs of vertices in a loop, handling non-integer inputs and out-of-range indices gracefully without crashing.
 
-## Usage
+## Run and Verified Output
 
+```bash
+python "04-software-engineering/Graph Representation and Adjacency Checking/code.py"
 ```
-python code.py
-```
 
-The program prints both representations, then asks for two vertices until you enter `-1`.
-Out-of-range vertices and non-integer input are rejected with a message instead of crashing.
+Tested locally with Python 3.12 (`rc=0`). Piping test queries (`1 0`, `1 1`, `-1`) correctly confirms adjacency (`1 and 0 are adjacent`, `1 and 1 are not adjacent`) and terminates cleanly.
+
+[← Back to 04-software-engineering](../README.md) · [Portfolio root](../../README.md)
+
+---
+
+## Version française
+
+Ce projet Python illustre la double représentation des graphes non orientés en stockant simultanément une liste d'adjacence et une matrice d'adjacence.
+
+- Fichiers : [`code.py`](./code%20python.py), [`graph.txt`](./graph.txt) et [`Trace.txt`](./Trace.txt).
+- Choix techniques : la liste d'adjacence permet de parcourir facilement les voisins (`O(deg(v))`), tandis que la matrice 2D offre un accès en `O(1)` pour tester l'adjacence (`are_adjacent`).
+- Interface interactive : le programme invite l'utilisateur à tester des paires de sommets avec une validation stricte des entrées.
+- Exécuté localement avec Python 3.12 (`rc=0`).

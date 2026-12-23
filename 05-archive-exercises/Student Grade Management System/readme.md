@@ -1,59 +1,35 @@
 # Student Grade Management System
 
-A console program in a single C file for registering students, recording course grades, and computing a credit-weighted GPA.
+This C archive project implements a student registration and credit-weighted GPA calculation program in a single console file.
 
-Author: GADZIDE Komi Joël — November 2024
+Author: Komi Joël Gadzide — École Polytechnique de Lomé.
 
-## Features
+## Technical Implementation
 
-- Student registration (name, program, auto-assigned ID)
-- Grade entry per student: course code, course name, credits (1-10), grade (0-100)
-- GPA calculation for every student, weighted by credits
-- List of all students with GPA and number of courses
-- Per-student detail view with the full course transcript
-- Input validation: unknown IDs, out-of-range credits or grades, non-numeric input
-
-Data is kept in memory only — there is no file storage, so records disappear when the program exits.
-
-## Concepts Demonstrated
-
-- Structure arrays for data management
-- Menu-driven user interface
-- Input validation and error handling
-- Weighted averages and grade conversions
+- **Data Structures:** Uses static arrays (`GradeSystem`, `Student`, `CourseGrade`) supporting up to 1000 students, each holding up to 10 course grades with credits and percentage grades.
+- **GPA Calculation:** Converts percentage grades into standard grade points (>=90: 4.0, >=80: 3.0, >=70: 2.0, >=60: 1.0, <60: 0.0) and computes the credit-weighted average: $\text{GPA} = \frac{\sum(\text{grade points} \times \text{credits})}{\sum \text{credits}}$.
+- **Input Robustness:** `read_int` and `read_float` check input success and flush trailing buffers (`flush_line()`) to reject malformed input safely.
 
 ## Compilation and Execution
 
-```sh
-gcc -o grade_manager main.c
+```bash
+# To compile (requires gcc)
+gcc -std=c11 main.c -o grade_manager.exe
+
+# To run
+./grade_manager.exe
 ```
 
-```sh
-./grade_manager      # Linux / macOS
-grade_manager.exe    # Windows
-```
+*Local environment note:* `gcc` is not installed on this local machine, so the source file is provided as-is.
 
-## Grade to GPA conversion
+[← Back to 05-archive-exercises](../README.md) · [Portfolio root](../../README.md)
 
-| Percentage | Grade point |
-|------------|-------------|
-| >= 90      | 4.0         |
-| >= 80      | 3.0         |
-| >= 70      | 2.0         |
-| >= 60      | 1.0         |
-| < 60       | 0.0         |
+---
 
-GPA = sum(grade point × credits) / sum(credits).
+## Version française
 
-## Suggested Tests
+Ce programme en C gère l'enregistrement d'étudiants et le calcul de leur moyenne générale pondérée (GPA) par crédits.
 
-1. Add several students with different programs, then list them.
-2. Enter courses with different credit values and verify the GPA by hand:
-
-   - Programming (4 credits, 85%) → 3.0
-   - Mathematics (3 credits, 92%) → 4.0
-   - Physics (3 credits, 78%) → 2.0
-
-   Expected GPA ≈ 3.0 (12 + 12 + 6 = 30 points over 10 credits).
-
-3. Edge cases: a student with no courses (GPA 0.00), a grade of 0, a grade of 100, credits typed as 0 or 11 (must be rejected), and a non-numeric menu choice (must return to the menu).
+- Structures : tableaux statiques pour les étudiants et leurs notes de cours.
+- Calcul : conversion des pourcentages en points de grade et calcul de la moyenne pondérée.
+- Compilation : `gcc -std=c11 main.c -o grade_manager.exe` (compilateur `gcc` absent de la machine locale).
