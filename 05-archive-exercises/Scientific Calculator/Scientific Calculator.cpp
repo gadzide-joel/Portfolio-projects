@@ -3,7 +3,7 @@
  * ADVANCED SCIENTIFIC CALCULATOR
  * ========================================
  *
- * Author: GADZIDE Komi Joél
+ * Author: GADZIDE Komi Joël
  * Date: June 2025
  * Language: C++
  *

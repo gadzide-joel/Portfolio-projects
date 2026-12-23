@@ -3,7 +3,7 @@
  * BANKING MANAGEMENT SYSTEM
  * ========================================
  *
- * Author: GADZIDE Komi Joél
+ * Author: GADZIDE Komi Joël
  * Date: October 2025
  * Language: C++
  *

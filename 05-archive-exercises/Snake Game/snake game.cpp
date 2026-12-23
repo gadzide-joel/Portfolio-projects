@@ -3,7 +3,7 @@
  * CONSOLE SNAKE GAME
  * ========================================
  *
- * Author: GADZIDE Komi Joél
+ * Author: GADZIDE Komi Joël
  * Date: November 2024
  * Language: C++
  *
@@ -413,7 +413,7 @@ public:
     void run() {
         cout << "========================================" << endl;
         cout << "        CONSOLE SNAKE GAME" << endl;
-        cout << "    Author: GADZIDE Komi Joél" << endl;
+        cout << "    Author: GADZIDE Komi Joël" << endl;
         cout << "========================================\n" << endl;
 
         cout << "Starting game in 3 seconds..." << endl;
