@@ -1,0 +1,21 @@
+# Build artifacts
+bin/
+obj/
+build/
+*.exe
+*.o
+*.obj
+*.class
+*.depend
+*.layout
+
+# Python
+__pycache__/
+*.pyc
+
+# IDE / editor
+.idea/
+.vscode/
+
+# Local secrets (ESP32 Wi-Fi credentials, etc.)
+src/config.h
